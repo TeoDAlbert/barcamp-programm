@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barcamp – Programm</title>
+<style>
+  :root {
+    --bg: #fff7f0;
+    --header: #c0431a;
+    --accent: #ed7a2e;
+    --accent-soft: #fbd9a8;
+    --session-bg: #fdebd8;
+    --session-border: #f1c79a;
+    --plan-bg: #fbe2a3;
+    --break-bg: #f8d4a8;
+    --fun-bg: #e2d3ec;
+    --rahmen-bg: #cfe9d6;
+    --text: #4a2c14;
+    --muted: #8a6a52;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--header);
+    color: #fff;
+    padding: 20px 16px 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 { margin: 0; font-size: 1.5rem; letter-spacing: .5px; }
+  header p { margin: 4px 0 0; font-size: .85rem; opacity: .9; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    max-width: 920px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+  }
+  .tab {
+    flex: 1;
+    border: none;
+    padding: 12px 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+    background: var(--accent-soft);
+    color: var(--text);
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 8px 12px 60px; }
+
+  .day { display: none; }
+  .day.active { display: block; }
+
+  .slot {
+    margin-top: 14px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    overflow: hidden;
+  }
+  .slot-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    padding: 8px 14px;
+  }
+  .slot-body { padding: 10px; display: grid; gap: 8px; }
+  .slot-body.grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+  .card {
+    background: var(--session-bg);
+    border: 1px solid var(--session-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .card .room {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .card .title { font-weight: 600; }
+
+  .card.full { background: var(--break-bg); border-color: #eebf8c; text-align: center; font-weight: 600; }
+  .card.plan { background: var(--plan-bg); border-color: #f0c969; }
+  .card.fun  { background: var(--fun-bg);  border-color: #cdb6df; }
+  .card.rahmen { background: var(--rahmen-bg); border-color: #aed4b9; }
+
+  .rahmen-block {
+    margin-top: 14px;
+    background: var(--rahmen-bg);
+    border: 1px solid #aed4b9;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .rahmen-block .room {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .4px;
+    color: #3f6b4a; font-weight: 700; margin-bottom: 4px;
+  }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Barcamp Programm</h1>
+  <p>Samstag &amp; Sonntag · Tippe oben auf den Tag</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-day="sa">Samstag</button>
+  <button class="tab" data-day="so">Sonntag</button>
+</div>
+
+<main>
+  <section class="day active" id="day-sa"></section>
+  <section class="day" id="day-so"></section>
+</main>
+
+<footer>Erstellt für euer Barcamp · gutes Gelingen! 🎉</footer>
+
+<script>
+const R = { main: "Main Area / Gleis 3", g2: "Gleis 2", g1: "Gleis 1", back: "Backstage", out: "Outdoor" };
+
+const data = {
+  sa: {
+    slots: [
+      { time: "ab 9:45", full: "Ankommen & Registrierung der Teilnehmer:innen" },
+      { time: "10:15–10:45", cards: [{ room: R.main, title: "Eröffnung durch den Vorstand", cls: "plan" }] },
+      { time: "10:45–11:20", cards: [{ room: R.main, title: "Keynote von Catharina Stamm", cls: "plan" }] },
+      { time: "11:20–12:15", cards: [{ room: R.main, title: "Barcamp Session Planung mit Dominique", cls: "plan" }] },
+      { time: "12:15–13:00", full: "Netzwerken & Mittagessen (vegetarisch/vegan)" },
+      { time: "13:00–13:45", cards: [{ room: R.main, title: "Session 1" }, { room: R.g1, title: "Session 2" }, { room: R.back, title: "Session 3" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "14:00–14:45", cards: [{ room: R.main, title: "Session 4" }, { room: R.g1, title: "Session 5" }, { room: R.back, title: "Session 6" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "15:00–15:45", cards: [{ room: R.main, title: "Session 7" }, { room: R.g1, title: "Session 8" }, { room: R.back, title: "Session 9" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "16:00–16:45", cards: [{ room: R.main, title: "Session 10" }, { room: R.g1, title: "Session 11" }, { room: R.back, title: "Session 12" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "17:00–17:45", cards: [{ room: R.main, title: "Session 13" }, { room: R.g1, title: "Session 14" }, { room: R.back, title: "Session 15" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "18:00–18:45", cards: [{ room: R.main, title: "Session 16" }, { room: R.g1, title: "Session 17" }, { room: R.back, title: "Session 18" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "18:50–19:00", cards: [{ room: R.main, title: "Closing Barcamp mit Dominique", cls: "plan" }] },
+      { time: "19:00–20:00", full: "Abendessen (auch vegetarisch/vegan)" },
+      { time: "20:00–21:00", cards: [{ room: R.main, title: "Pubquiz", cls: "fun" }] },
+      { time: "21:00–22:30", cards: [{ room: R.g1, title: "Kinect", cls: "fun" }, { room: R.out, title: "Feuerschalen", cls: "fun" }] },
+      { time: "22:30–00:00", cards: [{ room: R.back, title: "DJ und Party", cls: "fun" }] }
+    ],
+    rahmen: { range: "13:00–18:45", text: "Siebdruck für Eure Textilien, UX-Tattoos, Kicker, Tischtennis uvm., Fotobox, Yogasession" }
+  },
+  so: {
+    slots: [
+      { time: "9:00–9:30", full: "Ankommen" },
+      { time: "9:30–10:00", cards: [{ room: R.main, title: "Barcamp Session Planung mit Dominique", cls: "plan" }] },
+      { time: "10:00–10:45", cards: [{ room: R.main, title: "Session 19" }, { room: R.g1, title: "Session 20" }, { room: R.back, title: "Session 21" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "11:00–11:45", cards: [{ room: R.main, title: "Session 22" }, { room: R.g1, title: "Session 23" }, { room: R.back, title: "Session 24" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "11:45–13:00", full: "Netzwerken & Mittagessen (vegetarisch/vegan inkl. to go Option)" },
+      { time: "13:00–13:45", cards: [{ room: R.main, title: "Session 25" }, { room: R.g1, title: "Session 26" }, { room: R.back, title: "Session 27" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "14:00–14:45", cards: [{ room: R.main, title: "Session 28" }, { room: R.g1, title: "Session 29" }, { room: R.back, title: "Session 30" }, { room: R.out, title: "+ mehr Sessions" }] },
+      { time: "15:00–15:30", cards: [{ room: R.main, title: "Barcamp Closing & Best Session Award mit Dominique", cls: "plan" }] }
+    ],
+    rahmen: { range: "10:00–14:45", text: "UX-Tattoos, Kicker, Tischtennis uvm., Fotobox" }
+  }
+};
+
+function render(dayKey) {
+  const d = data[dayKey];
+  const el = document.getElementById("day-" + dayKey);
+  let html = "";
+  d.slots.forEach(s => {
+    html += '<div class="slot"><div class="slot-time">🕘 ' + s.time + '</div>';
+    if (s.full) {
+      html += '<div class="slot-body"><div class="card full">' + s.full + '</div></div>';
+    } else {
+      const gridCls = s.cards.length > 1 ? " grid" : "";
+      html += '<div class="slot-body' + gridCls + '">';
+      s.cards.forEach(c => {
+        html += '<div class="card ' + (c.cls || "") + '"><div class="room">' + c.room + '</div><div class="title">' + c.title + '</div></div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  if (d.rahmen) {
+    html += '<div class="rahmen-block"><div class="room">Rahmenprogramm · ' + d.rahmen.range + '</div><div>' + d.rahmen.text + '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+render("sa");
+render("so");
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".day").forEach(d => d.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("day-" + tab.dataset.day).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
